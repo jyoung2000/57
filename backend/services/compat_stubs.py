@@ -290,3 +290,208 @@ def snap_all_clips(clips, beats=None, **kwargs):
 
 def build_subject_track(scenes=None, **kwargs):
     return []
+
+
+# ── reframe_config ──────────────────────────────────────────────────
+
+class ReframeConfig:
+    """Minimal stub — the reframer engine carries its own configuration."""
+
+    def __init__(self, **kwargs):
+        for k, v in kwargs.items():
+            setattr(self, k, v)
+
+    def __getattr__(self, name):
+        return None
+
+
+def get_default_config(*args, **kwargs):
+    return ReframeConfig()
+
+
+# ── transcript_utils ────────────────────────────────────────────────
+
+def analyze_transcript_energy(transcript, **kwargs):
+    return {}
+
+
+def correlate_scenes_with_transcript(scenes, transcript, **kwargs):
+    return scenes
+
+
+def derive_content_guidance(*args, **kwargs):
+    return ""
+
+
+def detect_filler_words(transcript, **kwargs):
+    return []
+
+
+def detect_emphasis_words(transcript, **kwargs):
+    return []
+
+
+# ── hot_zone_scorer ─────────────────────────────────────────────────
+
+class HotZone:
+    def __init__(self, **kwargs):
+        for k, v in kwargs.items():
+            setattr(self, k, v)
+
+
+def format_hot_zones_for_prompt(zones, **kwargs):
+    return ""
+
+
+def get_coverage_gaps(*args, **kwargs):
+    return []
+
+
+def score_hot_zones(*args, **kwargs):
+    return []
+
+
+def score_hot_zones_transcript_only(*args, **kwargs):
+    return []
+
+
+# ── content_type_strings ────────────────────────────────────────────
+
+def normalize_ui_content_type(token, **kwargs):
+    return (token or "generic").strip().lower()
+
+
+def get_params_for_content_type(content_type, **kwargs):
+    return {}
+
+
+# ── game_layouts ────────────────────────────────────────────────────
+
+def get_hud_layout(game_type="generic_fps", **kwargs):
+    return None
+
+
+# ── retranscribe ────────────────────────────────────────────────────
+
+async def retranscribe_job(job_id, **kwargs):
+    raise NotImplementedError("Re-transcription is handled by the reframer engine")
+
+
+def _locate_audio_path(job_id, **kwargs):
+    import os
+    return os.path.join(f"/data/uploads/{job_id}", "audio.wav")
+
+
+# ── camera_solver / shot_detector / required_regions ────────────────
+
+class CameraMode:
+    STATIONARY = "stationary"
+    TRACKING = "tracking"
+    PAN = "pan"
+
+
+class ShotCamera:
+    def __init__(self, **kwargs):
+        for k, v in kwargs.items():
+            setattr(self, k, v)
+
+
+class Shot:
+    def __init__(self, **kwargs):
+        for k, v in kwargs.items():
+            setattr(self, k, v)
+
+
+CROP_ASPECT = 9.0 / 16.0
+USE_ANIME_SHOT_DETECTOR = False
+
+
+def solve_all_shots(*args, **kwargs):
+    return []
+
+
+def detect_shots(*args, **kwargs):
+    return []
+
+
+def detect_anime_shots(*args, **kwargs):
+    return []
+
+
+def build_required_regions(*args, **kwargs):
+    return []
+
+
+def promote_preferred_to_required(*args, **kwargs):
+    return []
+
+
+def keyframes_from_cached_render_plan(cached_plan, **kwargs):
+    return []
+
+
+# ── _autoflip_lp ────────────────────────────────────────────────────
+
+class MultiRegionLPResult:
+    def __init__(self, **kwargs):
+        for k, v in kwargs.items():
+            setattr(self, k, v)
+
+
+def solve_multi_region_camera_path(*args, **kwargs):
+    return None
+
+
+# ── object_detector / saliency_tracker ─────────────────────────────
+
+def get_detector(*args, **kwargs):
+    class _NullDetector:
+        backend_name = "none"
+
+        def __call__(self, *a, **k):
+            return []
+    return _NullDetector()
+
+
+def _resolve_yolo_device(*args, **kwargs):
+    return "cpu"
+
+
+def detect_objects_in_frames(*args, **kwargs):
+    return []
+
+
+def track_saliency_in_frames(*args, **kwargs):
+    return []
+
+
+def build_gameplay_blurfill_filter(*args, **kwargs):
+    return ""
+
+
+def build_gameplay_wide_zoom_filter(*args, **kwargs):
+    return ""
+
+
+def classify_content(*args, **kwargs):
+    return ContentProfile()
+
+
+def classify_clip(*args, **kwargs):
+    return ContentProfile()
+
+
+USE_CONTENT_AWARE_REFRAME = False
+
+
+def four_axis_scoring_enabled(*args, **kwargs) -> bool:
+    return True
+
+
+async def correct_transcript(transcript, orchestrator=None, **kwargs):
+    """Stub — transcript polishing degrades to a no-op without the old corrector."""
+    return transcript
+
+
+def _adaptive_batch_size(n: int) -> int:
+    return max(1, min(16, n))

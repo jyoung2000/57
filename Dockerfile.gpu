@@ -148,6 +148,14 @@ RUN mkdir -p /app/backend/models && \
     -o /app/backend/models/lbpcascade_animeface.xml \
     "https://github.com/nagadomi/lbpcascade_animeface/raw/master/lbpcascade_animeface.xml"
 
+# Reframer engine: YOLO-World v2 weights for the Perceiver's open-vocabulary
+# subject auto-discovery (~25MB). reframer_face.py loads it from
+# /app/backend/models/. Verify it loads so a broken build fails early.
+RUN curl --retry 4 --retry-delay 5 --retry-all-errors -fsSL \
+      -o /app/backend/models/yolov8s-worldv2.pt \
+      "https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8s-worldv2.pt" && \
+    python3 -c "from ultralytics import YOLO; m = YOLO('/app/backend/models/yolov8s-worldv2.pt'); print(f'YOLO-World v2 loaded: {len(m.names)} classes')"
+
 # v4.1: pre-download YOLOv8n weights for PersonDetector / ObjectDetector
 # (~5.5MB). object_detector.py looks at /data/models/yolov8n.pt first,
 # so stash the weights there at build time. Without this step the first

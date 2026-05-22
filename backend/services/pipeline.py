@@ -429,7 +429,7 @@ async def _background_post_processing(job_id: str, transcript: list, orchestrato
     # ── Transcript polishing ──
     if settings.AI_TRANSCRIPT_CORRECTION and transcript:
         try:
-            from backend.services.transcript_corrector import correct_transcript, _adaptive_batch_size
+            from backend.services.compat_stubs import correct_transcript, _adaptive_batch_size
             logger.info("[%s] Background transcript polishing started (%d segments)", job_id, len(transcript))
 
             await broadcast_ws(job_id, {
